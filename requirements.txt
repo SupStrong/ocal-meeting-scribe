@@ -1,0 +1,19 @@
+# Core runtime
+openvino>=2025.0
+openvino-genai>=2025.0
+numpy<2.0
+
+# Model download and export
+modelscope
+huggingface_hub
+optimum[openvino]
+transformers>=4.35.0
+
+# ASR - FunASR (Chinese speech recognition)
+funasr>=1.1.0
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Audio processing
+soundfile>=0.12.0
+librosa>=0.10.0

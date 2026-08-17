@@ -1,0 +1,15 @@
+{
+    "display_name": "本地会议智记",
+    "display_description": "导入会议录音，本地语音转写 + 智能生成结构化会议纪要（议题/决策/待办），数据全程不出机",
+    "detail_describe": "基于 FunASR Paraformer 中文语音识别 + Qwen2.5-7B 大语言模型（OpenVINO 加速），实现从会议录音到结构化纪要的全自动本地处理。支持 WAV/MP3/FLAC/M4A 格式，输出包含议题摘要、关键决策、待办事项及责任人的 Markdown 纪要。所有计算在本地完成，敏感会议数据不出设备。",
+    "name": "local-meeting-scribe",
+    "icon": "https://modelscope.cn/api/v1/models/Qwen/Qwen2.5-7B-Instruct/repo?Revision=master&FilePath=icon.png",
+    "use_cases": [
+        "会议录音转文字并生成结构化纪要",
+        "从会议录音中提取待办事项和责任人",
+        "企业敏感会议内容的本地隐私处理",
+        "个人/团队会议记录的自动化归档"
+    ],
+    "author": "Github",
+    "version": "1.0.0"
+}
