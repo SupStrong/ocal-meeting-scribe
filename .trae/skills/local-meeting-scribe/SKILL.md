@@ -213,13 +213,20 @@ Agent 会在用户输入匹配以下关键词时激活本 Skill：
 
 ### 运行时入口
 
-Agent 通过执行 PowerShell 入口脚本调用：
+Agent 通过 `scripts/agent_tool.py` 调用（支持 function call 标准 JSON-RPC）：
 
 ```powershell
-scripts\run.ps1 "<audio_file_path>" [--output <output_path>] [--transcribe-only]
+# 方式 1: JSON-RPC (Agent function call 标准入口)
+python scripts/agent_tool.py --json "{\"audio_file\": \"<path-to-audio>\", \"output_path\": \"<optional>\"}"
+
+# 方式 2: 命令行 (人类调试)
+python scripts/agent_tool.py "<path-to-audio>" [--output <path>] [--transcribe-only]
+
+# 方式 3: 发现工具 (返回 JSON Schema)
+python scripts/agent_tool.py
 ```
 
-入口脚本自动完成：环境检查 → venv 创建 → 依赖安装 → 模型下载 → 启动 Named Pipe Server → 发送请求 → 返回结果。
+`agent_tool.py` 自动完成：加载模型 → FunASR 转写 → OpenVINO GenAI 推理 → 返回结构化 JSON 结果。
 
 ## Troubleshooting
 

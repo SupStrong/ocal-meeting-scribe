@@ -1,0 +1,60 @@
+2026-08-30 20:27:24,139 [INFO] ============================================================
+2026-08-30 20:27:24,139 [INFO] 音频文件: c:\Users\jujia\Desktop\ai\local-meeting-scribe\demo\video.mp3
+2026-08-30 20:27:24,139 [INFO] 模型目录: D:\ai-models
+2026-08-30 20:27:24,139 [INFO] 日志文件: C:\Users\jujia\Desktop\ai\local-meeting-scribe\logs\run_20260830_202724.log
+2026-08-30 20:27:24,139 [INFO] ============================================================
+2026-08-30 20:27:24,139 [INFO] [1/3] 加载 ASR 引擎 (FunASR)...
+2026-08-30 20:27:25,340 [DEBUG] pydot initializing
+2026-08-30 20:27:25,342 [DEBUG] pydot 3.0.4
+2026-08-30 20:27:25,387 [DEBUG] pydot dot_parser module initializing
+2026-08-30 20:27:25,391 [DEBUG] pydot core module initializing
+2026-08-30 20:27:30,486 [DEBUG] New registry table added: preprocessor_classes
+2026-08-30 20:27:30,552 [DEBUG] New registry table added: prompt_classes
+2026-08-30 20:27:31,796 [DEBUG] Key Conformer already exists in model_classes, re-register
+2026-08-30 20:27:32,248 [DEBUG] Key ParaformerSANMDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:32,276 [DEBUG] Key ParaformerSANMDecoderExport already exists in decoder_classes, re-register
+2026-08-30 20:27:32,285 [DEBUG] Key ParaformerSANMDecoderOnlineExport already exists in decoder_classes, re-register
+2026-08-30 20:27:32,295 [DEBUG] Key ParaformerSANDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:32,304 [DEBUG] Key ParaformerDecoderSANExport already exists in decoder_classes, re-register
+2026-08-30 20:27:57,201 [DEBUG] New registry table added: adaptor_classes
+2026-08-30 20:27:57,291 [DEBUG] Key Linear already exists in adaptor_classes, re-register
+2026-08-30 20:27:57,830 [DEBUG] Key TransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:57,856 [DEBUG] Key LightweightConvolutionTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:57,860 [DEBUG] Key LightweightConvolution2DTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:57,865 [DEBUG] Key DynamicConvolutionTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:57,872 [DEBUG] Key DynamicConvolution2DTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:27:59,555 [DEBUG] New registry table added: lid_predictor_classes
+2026-08-30 20:27:59,883 [INFO] Loading FunASR Paraformer model...
+2026-08-30 20:27:59,886 [INFO] Using local ASR models from D:\ai-models\modelscope_cache
+2026-08-30 20:27:59,886 [INFO]   ASR: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master
+2026-08-30 20:27:59,886 [INFO]   VAD: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master
+2026-08-30 20:27:59,887 [INFO]   Punc: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master
+2026-08-30 20:27:59,890 [DEBUG] Starting new HTTPS connection (1): pypi.org:443
+2026-08-30 20:28:00,511 [DEBUG] https://pypi.org:443 "GET /pypi/funasr/json HTTP/1.1" 200 60231
+2026-08-30 20:28:01,034 [INFO] download models from model hub: ms
+2026-08-30 20:28:01,073 [WARNING] trust_remote_code: False
+2026-08-30 20:28:02,470 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:02,475 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:04,570 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:28:04,573 [INFO] excludes: None
+2026-08-30 20:28:08,189 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:28:08,227 [INFO] Building VAD model.
+2026-08-30 20:28:08,227 [INFO] download models from model hub: ms
+2026-08-30 20:28:08,304 [WARNING] trust_remote_code: False
+2026-08-30 20:28:08,358 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:08,358 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:08,394 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:28:08,394 [INFO] excludes: None
+2026-08-30 20:28:08,395 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:28:08,395 [INFO] Building punc model.
+2026-08-30 20:28:08,395 [INFO] download models from model hub: ms
+2026-08-30 20:28:08,418 [WARNING] trust_remote_code: False
+2026-08-30 20:28:08,911 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:08,911 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt
+2026-08-30 20:28:09,298 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:28:09,298 [INFO] excludes: None
+2026-08-30 20:28:09,322 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:28:10,122 [INFO] FunASR pipeline loaded successfully.
+2026-08-30 20:28:10,123 [INFO] ASR 加载完成 (46.0s)
+2026-08-30 20:28:10,124 [INFO] [2/3] 语音转写中...
+2026-08-30 20:28:10,125 [INFO] Converting .mp3 to WAV...
