@@ -6,7 +6,7 @@ $Bin  = Join-Path $Root 'bin'
 
 # Read info.json for venv config
 $infoPath = Join-Path $Root 'info.json'
-$info = Get-Content $infoPath -Raw | ConvertFrom-Json
+$info = Get-Content $infoPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $venvName = $info.venv_name
 $pythonVersion = $info.python_version
 $venvDir = Join-Path $env:USERPROFILE ".openvino\venv\$venvName"

@@ -12,12 +12,23 @@ if (Test-Path $installScript) {
 
 # --- 2. Resolve venv python -------------------------------------------------
 $infoPath = Join-Path $Root 'info.json'
-$info     = Get-Content $infoPath -Raw | ConvertFrom-Json
-$venv     = Join-Path $env:USERPROFILE ".openvino\venv\$($info.venv_name)"
-$python   = Join-Path $venv 'Scripts\python.exe'
+$info     = Get-Content $infoPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
-# Fallback: if venv doesn't exist, try system python
-if (-not (Test-Path $python)) {
+# Try multiple candidate venv locations
+$venvCandidates = @(
+    (Join-Path $env:USERPROFILE ".openvino\venv\$($info.venv_name)"),
+    (Join-Path $Root 'venv'),
+    (Join-Path $env:USERPROFILE ".virtualenvs\$($info.venv_name)")
+)
+
+$python = $null
+foreach ($v in $venvCandidates) {
+    $p = Join-Path $v 'Scripts\python.exe'
+    if (Test-Path $p) { $python = $p; break }
+}
+
+# Fallback: if no venv found, try system python
+if (-not $python) {
     $python = (Get-Command python -ErrorAction SilentlyContinue).Source
     if (-not $python) {
         Write-Output '错误: 未找到 Python，请先安装 Python 3.11+'
@@ -25,6 +36,6 @@ if (-not (Test-Path $python)) {
     }
 }
 
-# --- 3. Launch client (forward all args) -----------------------------------
-& $python (Join-Path $PSScriptRoot 'client.py') @args
+# --- 3. Launch agent_tool.py directly (no Named Pipe) ----------------------
+& $python (Join-Path $PSScriptRoot 'agent_tool.py') @args
 exit $LASTEXITCODE

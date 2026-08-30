@@ -1,0 +1,110 @@
+2026-08-30 20:53:27,598 [INFO] ============================================================
+2026-08-30 20:53:27,598 [INFO] 音频文件: c:\Users\jujia\Desktop\ai\local-meeting-scribe\demo\video.mp3
+2026-08-30 20:53:27,598 [INFO] 模型目录: D:\ai-models
+2026-08-30 20:53:27,599 [INFO] 日志文件: C:\Users\jujia\Desktop\ai\local-meeting-scribe\logs\run_20260830_205327.log
+2026-08-30 20:53:27,599 [INFO] ============================================================
+2026-08-30 20:53:27,599 [INFO] [1/3] 加载 ASR 引擎 (FunASR)...
+2026-08-30 20:53:28,934 [DEBUG] pydot initializing
+2026-08-30 20:53:28,939 [DEBUG] pydot 3.0.4
+2026-08-30 20:53:28,999 [DEBUG] pydot dot_parser module initializing
+2026-08-30 20:53:29,002 [DEBUG] pydot core module initializing
+2026-08-30 20:53:34,106 [DEBUG] New registry table added: preprocessor_classes
+2026-08-30 20:53:34,169 [DEBUG] New registry table added: prompt_classes
+2026-08-30 20:53:34,739 [DEBUG] Key Conformer already exists in model_classes, re-register
+2026-08-30 20:53:35,061 [DEBUG] Key ParaformerSANMDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:35,074 [DEBUG] Key ParaformerSANMDecoderExport already exists in decoder_classes, re-register
+2026-08-30 20:53:35,085 [DEBUG] Key ParaformerSANMDecoderOnlineExport already exists in decoder_classes, re-register
+2026-08-30 20:53:35,098 [DEBUG] Key ParaformerSANDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:35,117 [DEBUG] Key ParaformerDecoderSANExport already exists in decoder_classes, re-register
+2026-08-30 20:53:41,163 [DEBUG] New registry table added: adaptor_classes
+2026-08-30 20:53:41,382 [DEBUG] Key Linear already exists in adaptor_classes, re-register
+2026-08-30 20:53:41,989 [DEBUG] Key TransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:42,010 [DEBUG] Key LightweightConvolutionTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:42,020 [DEBUG] Key LightweightConvolution2DTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:42,027 [DEBUG] Key DynamicConvolutionTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:42,034 [DEBUG] Key DynamicConvolution2DTransformerDecoder already exists in decoder_classes, re-register
+2026-08-30 20:53:42,815 [DEBUG] New registry table added: lid_predictor_classes
+2026-08-30 20:53:43,171 [INFO] Loading FunASR Paraformer model...
+2026-08-30 20:53:43,171 [INFO] Using local ASR models from D:\ai-models\modelscope_cache
+2026-08-30 20:53:43,172 [INFO]   ASR: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master
+2026-08-30 20:53:43,172 [INFO]   VAD: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master
+2026-08-30 20:53:43,173 [INFO]   Punc: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master
+2026-08-30 20:53:43,177 [DEBUG] Starting new HTTPS connection (1): pypi.org:443
+2026-08-30 20:53:43,922 [DEBUG] https://pypi.org:443 "GET /pypi/funasr/json HTTP/1.1" 200 60231
+2026-08-30 20:53:45,221 [INFO] download models from model hub: ms
+2026-08-30 20:53:45,276 [WARNING] trust_remote_code: False
+2026-08-30 20:53:47,313 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:47,318 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:48,424 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:53:48,424 [INFO] excludes: None
+2026-08-30 20:53:49,749 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:53:49,796 [INFO] Building VAD model.
+2026-08-30 20:53:49,797 [INFO] download models from model hub: ms
+2026-08-30 20:53:49,821 [WARNING] trust_remote_code: False
+2026-08-30 20:53:49,854 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:49,855 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:50,036 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:53:50,036 [INFO] excludes: None
+2026-08-30 20:53:50,038 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--speech_fsmn_vad_zh-cn-16k-common-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:53:50,040 [INFO] Building punc model.
+2026-08-30 20:53:50,040 [INFO] download models from model hub: ms
+2026-08-30 20:53:50,054 [WARNING] trust_remote_code: False
+2026-08-30 20:53:50,683 [INFO] Loading pretrained params from D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:50,685 [INFO] ckpt: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt
+2026-08-30 20:53:51,464 [INFO] scope_map: ['module.', 'None']
+2026-08-30 20:53:51,465 [INFO] excludes: None
+2026-08-30 20:53:51,486 [INFO] Loading ckpt: D:\ai-models\modelscope_cache\models\iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch\snapshots\master\model.pt, status: <All keys matched successfully>
+2026-08-30 20:53:52,640 [INFO] FunASR pipeline loaded successfully.
+2026-08-30 20:53:52,642 [INFO] ASR 加载完成 (25.0s)
+2026-08-30 20:53:52,642 [INFO] [2/3] 语音转写中...
+2026-08-30 20:53:52,645 [INFO] Converting .mp3 to WAV...
+2026-08-30 20:54:21,312 [INFO] Converted to WAV: C:\Users\jujia\AppData\Local\Temp\meeting_scribe_b5ajlwsx.wav (56.2s)
+2026-08-30 20:54:21,312 [INFO] Transcribing: C:\Users\jujia\AppData\Local\Temp\meeting_scribe_b5ajlwsx.wav
+2026-08-30 20:54:33,847 [INFO] Transcription: 286 chars
+2026-08-30 20:54:33,848 [INFO] 转写完成 (41.2s, 286 字符)
+2026-08-30 20:54:33,848 [INFO] 转写预览: 我现在呢给你一个测试的音频，我今天呢要去开一个会。这个会议呢主要是针对于公司的一些研发管理的一些情况。第一个呢就是公司研发管理的一个情况。第二个呢就是我们的这个员工的一个活跃度，现在是不够的。第三个呢就是我们的一个开发周期，我这个视频呢是测试的，这个音频是测试的，所以说我就随便说一下，然后呢，你来给我说一下，我这次的一个工作内容是什么？然后呢，你简单的给我整理一下，好吧，就是我现在要做的一些事情。然后呢，这次还有张三、李四，你们两个人一定要好好把工作给做好。然后呢，王五，你负责监督他们的一个工作啊，赵六你呢就去主要去负责他们那个呃后勤工作，好吧，这个四个测试的音频。...
+2026-08-30 20:54:33,848 [INFO] 转写结果已保存: C:\Users\jujia\Desktop\ai\local-meeting-scribe\outputs\transcript.txt
+2026-08-30 20:54:33,848 [INFO] [3/3] 加载 LLM 引擎 (OpenVINO + Qwen2.5-7B INT8)...
+2026-08-30 20:54:33,849 [INFO] (7GB 模型首次加载约 2-3 分钟，CPU 模式)
+2026-08-30 20:54:37,825 [INFO] Available OpenVINO devices: ['CPU', 'GPU']
+2026-08-30 20:54:37,851 [INFO] Using device: GPU
+2026-08-30 20:54:38,027 [INFO] Loading model via OpenVINO GenAI from D:\ai-models\qwen2.5-7b-instruct-ov...
+2026-08-30 20:54:38,034 [DEBUG] OpenVINO Tokenizers extension path: D:\ai-skill-project\local-meeting-scribe\venv\Lib\site-packages\openvino_tokenizers\lib\openvino_tokenizers.dll
+2026-08-30 20:56:57,323 [INFO] OpenVINO GenAI pipeline loaded.
+2026-08-30 20:56:57,352 [INFO] LLM engine loaded on GPU
+2026-08-30 20:56:57,357 [INFO] LLM 加载完成 (143.5s, 设备: GPU)
+2026-08-30 20:56:57,358 [INFO] 正在生成会议纪要...
+2026-08-30 20:56:57,391 [INFO] Calling LLM for minutes generation...
+2026-08-30 20:58:59,662 [INFO] 纪要生成完成 (122.3s)
+2026-08-30 20:58:59,669 [INFO] ============================================================
+2026-08-30 20:58:59,669 [INFO] 会议纪要
+2026-08-30 20:58:59,669 [INFO] ============================================================
+2026-08-30 20:58:59,670 [INFO] 
+# 会议纪要
+
+**会议时间**: 2026年08月30日
+**参会人员**: 张三, 李四, 王五, 赵六
+
+## 议题摘要
+
+1. 公司研发管理的情况
+2. 员工活跃度不足的问题
+3. 开发周期问题
+
+## 关键决策
+
+- 无明确关键决策记录
+
+## 待办事项
+
+- [ ] 整理并记录本次会议的工作内容 - 负责人: 当前讲话者
+- [ ] 张三和李四需确保完成相关工作任务 - 负责人: 当前讲话者
+- [ ] 王五负责监督张三和李四的工作 - 负责人: 王五
+- [ ] 赵六负责后勤支持 - 负责人: 赵六
+
+## 其他备注
+
+- 会议为测试性质，部分表述可能不清晰。
+2026-08-30 20:58:59,701 [INFO] 纪要已保存: C:\Users\jujia\Desktop\ai\local-meeting-scribe\outputs\minutes.md
+2026-08-30 20:58:59,702 [INFO] 总耗时: 332.1s
+2026-08-30 20:58:59,702 [INFO] 全部完成!
