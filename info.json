@@ -7,19 +7,50 @@
         {
             "model_id": "iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404",
             "dir_name": "paraformer-zh",
-            "required_files": [
-                "config.yaml"
-            ],
-            "note": "FunASR Paraformer Chinese ASR model (auto-downloaded by funasr)"
+            "required_files": ["config.yaml"],
+            "note": "FunASR Paraformer Chinese ASR model"
         },
         {
             "model_id": "Qwen/Qwen2.5-7B-Instruct",
             "dir_name": "qwen2.5-7b-instruct-ov",
             "required_files": [
                 "openvino_model.xml",
-                "openvino_model.bin"
+                "openvino_model.bin",
+                "openvino_tokenizer.xml",
+                "openvino_detokenizer.xml"
             ],
-            "note": "Qwen2.5-7B-Instruct exported to OpenVINO IR format (INT4 via NNCF)"
+            "note": "Qwen2.5-7B-Instruct exported to OpenVINO IR format (INT8 via NNCF)"
         }
-    ]
+    ],
+    "tool": {
+        "name": "generate_meeting_minutes",
+        "entry": "scripts/agent_tool.py",
+        "description": "将会议录音转写并生成本地化 OpenVINO 加速的会议纪要",
+        "framework": "openvino + funasr",
+        "languages": ["zh-CN"],
+        "input_formats": ["wav", "mp3", "flac", "m4a"],
+        "json_schema": {
+            "name": "generate_meeting_minutes",
+            "description": "将会议录音转写为文字，并使用本地 OpenVINO 加速的 Qwen2.5 大模型生成结构化会议纪要。所有处理在本地完成，不上云。",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "audio_file": {
+                        "type": "string",
+                        "description": "会议录音文件的绝对路径。支持 WAV / MP3 / FLAC / M4A 格式。"
+                    },
+                    "output_path": {
+                        "type": "string",
+                        "description": "可选。会议纪要保存到的文件路径（.md 推荐）。"
+                    },
+                    "transcribe_only": {
+                        "type": "boolean",
+                        "description": "可选。为 true 时仅做语音转写，不调用 LLM。默认 false。",
+                        "default": false
+                    }
+                },
+                "required": ["audio_file"]
+            }
+        }
+    }
 }

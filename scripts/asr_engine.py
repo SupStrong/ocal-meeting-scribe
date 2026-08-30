@@ -41,22 +41,70 @@ class ASREngine:
 
         logger.info("Loading FunASR Paraformer model...")
 
-        # Set ModelScope cache dir
-        if self.model_dir:
-            os.environ.setdefault("MODELSCOPE_CACHE", os.path.join(
-                os.path.dirname(self.model_dir), "modelscope_cache"
-            ))
+        # FunASR 新版本不再支持组合 ModelScope ID（如 paraformer-large-vad-punc）
+        # 必须用本地目录路径分别加载三个子模型
+        _modelscope_cache = self._find_modelscope_cache()
+        _asr_dir, _vad_dir, _punc_dir = self._find_local_asr_models(_modelscope_cache)
 
-        # Load the full pipeline: ASR + VAD + Punctuation
-        # The model ID already includes VAD and Punctuation components
-        # FunASR auto-downloads models from ModelScope on first use
-        self.pipeline = AutoModel(
-            model="iic/speech_paraformer-large-vad-punc_asr_nat-zh-cn-16k-common-vocab8404",
-            device="cpu",  # FunASR runs on CPU (OpenVINO handles LLM acceleration)
-        )
+        if _asr_dir and _vad_dir and _punc_dir:
+            logger.info(f"Using local ASR models from {_modelscope_cache}")
+            logger.info(f"  ASR: {_asr_dir}")
+            logger.info(f"  VAD: {_vad_dir}")
+            logger.info(f"  Punc: {_punc_dir}")
+            self.pipeline = AutoModel(
+                model=str(_asr_dir),
+                vad_model=str(_vad_dir),
+                punc_model=str(_punc_dir),
+                device="cpu",
+            )
+        else:
+            logger.warning("Local ASR models not found; falling back to ModelScope ID download")
+            self.pipeline = AutoModel(
+                model="iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+                vad_model="iic/speech_fsmn_vad_zh-cn-16k-common-pytorch",
+                punc_model="iic/punc_ct-transformer_zh-cn-common-vocab272727-pytorch",
+                device="cpu",
+            )
 
         self._loaded = True
         logger.info("FunASR pipeline loaded successfully.")
+
+    def _find_modelscope_cache(self) -> Path:
+        """Find ModelScope cache directory (checks multiple common locations)."""
+        candidates = []
+        if self.model_dir:
+            candidates.append(Path(self.model_dir).parent / "modelscope_cache")
+        candidates.append(Path(os.path.expanduser("~")) / ".cache" / "modelscope")
+        candidates.append(Path(os.environ.get("MODELSCOPE_CACHE", "")))
+        for c in candidates:
+            if c and c.exists():
+                return c
+        return candidates[0] if candidates else Path(os.path.expanduser("~")) / ".cache" / "modelscope"
+
+    def _find_local_asr_models(self, cache_root: Path) -> tuple:
+        """Find local paths for ASR, VAD, Punc model directories."""
+        models_dir = cache_root / "models"
+
+        # ModelScope 把 '/' 替换成 '--' 作为目录名
+        mappings = {
+            "asr": "iic--speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+            "vad": "iic--speech_fsmn_vad_zh-cn-16k-common-pytorch",
+            "punc": "iic--punc_ct-transformer_zh-cn-common-vocab272727-pytorch",
+        }
+
+        results = {}
+        for key, folder in mappings.items():
+            # 优先找 snapshots/master（ModelScope 标准结构）
+            snap = models_dir / folder / "snapshots" / "master"
+            if snap.exists() and (snap / "config.yaml").exists():
+                results[key] = snap
+                continue
+            # 退而找直接的模型目录
+            direct = models_dir / folder
+            if direct.exists() and (direct / "config.yaml").exists():
+                results[key] = direct
+
+        return results.get("asr"), results.get("vad"), results.get("punc")
 
     def transcribe(self, audio_path: str) -> str:
         """

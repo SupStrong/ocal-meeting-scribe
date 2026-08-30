@@ -52,9 +52,13 @@ _configure_stream_encoding(sys.stderr)
 
 def _log(msg: str) -> None:
     """Write a timestamped log message."""
-    ts = time.strftime("%Y-%m-%d %H:%M:%S")
-    pid = os.getpid()
-    print(f"[{ts}] [server pid={pid}] {msg}", file=sys.stderr)
+    try:
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        pid = os.getpid()
+        print(f"[{ts}] [server pid={pid}] {msg}", file=sys.stderr)
+    except OSError:
+        # stderr pipe may be closed in background process — ignore
+        pass
 
 
 class Server:
@@ -118,13 +122,13 @@ class Server:
             _log(f"LLM model found at: {LLM_MODEL_DIR}")
 
     def _download_llm_model(self) -> None:
-        """Download Qwen2.5-7B-Instruct and export to OpenVINO IR format."""
+        """Download Qwen2.5-7B-Instruct and export to OpenVINO INT8 IR format."""
         try:
             from optimum.intel import OVModelForCausalLM
             from transformers import AutoTokenizer
         except ImportError:
             raise ImportError(
-                "请安装 optimum-intel: pip install optimum[intel] transformers"
+                "请安装 optimum-intel: pip install optimum[openvino] transformers"
             )
 
         model_id = "Qwen/Qwen2.5-7B-Instruct"
@@ -133,11 +137,11 @@ class Server:
         if partial_dir.exists():
             _log(f"Found partial download at {partial_dir}, resuming...")
 
-        _log(f"Downloading {model_id} and exporting to OpenVINO INT4...")
+        _log(f"Downloading {model_id} and exporting to OpenVINO INT8...")
         _log("（首次下载约 7GB，请耐心等待或使用 --continue 恢复）")
 
-        # Download and export in one step using optimum-intel
-        # Use ModelScope mirror if available
+        # Download and export in one step using optimum[openvino]
+        # optimum[openvino] with export=True defaults to INT8 quantization via NNCF
         os.environ.setdefault("MODELSCOPE_CACHE", str(MODELS_DIR / "modelscope_cache"))
 
         tokenizer = AutoTokenizer.from_pretrained(
@@ -148,13 +152,18 @@ class Server:
             model_id,
             export=True,
             trust_remote_code=True,
-            load_in_8bit=True,  # INT8 quantization for memory efficiency
         )
 
         # Save to partial directory first
         partial_dir.mkdir(parents=True, exist_ok=True)
         model.save_pretrained(str(partial_dir))
         tokenizer.save_pretrained(str(partial_dir))
+
+        # ---- Critical: convert tokenizer/detokenizer for OpenVINO GenAI ----
+        # openvino_genai.LLMPipeline requires openvino_tokenizer.xml + .bin
+        # and openvino_detokenizer.xml + .bin alongside the main model.
+        # optimum-intel only exports the main model; tokenizer conversion is separate.
+        self._convert_ov_tokenizer(tokenizer, partial_dir)
 
         # Atomic rename: .partial -> final
         if LLM_MODEL_DIR.exists():
@@ -163,6 +172,28 @@ class Server:
         partial_dir.rename(LLM_MODEL_DIR)
 
         _log(f"LLM model exported to: {LLM_MODEL_DIR}")
+
+    def _convert_ov_tokenizer(self, hf_tokenizer, target_dir: Path) -> None:
+        """Convert HuggingFace tokenizer to OpenVINO GenAI format."""
+        try:
+            from openvino_tokenizers import convert_tokenizer
+            import openvino as ov
+        except ImportError:
+            _log("openvino_tokenizers not available; skipping tokenizer conversion.")
+            _log("LLM engine will fall back to optimum-intel loading path.")
+            return
+
+        _log("Converting tokenizer to OpenVINO format (tokenizer + detokenizer)...")
+        try:
+            ov_tokenizer, ov_detokenizer = convert_tokenizer(
+                hf_tokenizer, with_detokenizer=True
+            )
+            ov.save_model(ov_tokenizer, str(target_dir / "openvino_tokenizer.xml"))
+            ov.save_model(ov_detokenizer, str(target_dir / "openvino_detokenizer.xml"))
+            _log("OpenVINO tokenizer/detokenizer saved.")
+        except Exception as e:
+            _log(f"Tokenizer conversion failed: {e}")
+            _log("LLM engine will fall back to optimum-intel loading path.")
 
     def handle(self, msg: dict) -> dict:
         """Handle an incoming request from the client."""
